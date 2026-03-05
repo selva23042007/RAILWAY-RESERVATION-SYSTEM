@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNR Status - RailNova</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <style>
+        .pnr-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .pnr-search-box {
+            background: var(--surface-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 3rem;
+        }
+
+        .pnr-search-box h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .search-row input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            font-size: 1.25rem;
+            border-radius: var(--border-radius-pill);
+            border: 2px solid var(--border-color);
+            background: var(--surface-solid);
+            color: var(--text-color);
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .search-row input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        #pnr-result-section {
+            display: none;
+            animation: fade-in-up 0.5s ease-out forwards;
+        }
+
+        .status-card {
+            background: var(--surface-color);
+            border-radius: var(--border-radius-md);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .status-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-status {
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius-pill);
+            font-weight: 700;
+            font-size: 0.875rem;
+        }
+
+        .badge-status.cnf {
+            background: rgba(46, 125, 50, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .badge-status.wl {
+            background: rgba(255, 152, 0, 0.1);
+            color: #ed6c02;
+            border: 1px solid #ed6c02;
+        }
+
+        .badge-status.can {
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        .route-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .pax-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .pax-table th,
+        .pax-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 600px) {
+            .search-row {
+                flex-direction: column;
+            }
+
+            .route-info {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .pax-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+    <nav class="navbar glass-effect scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-train-subway"></i> RailNova
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="search-train.html" class="nav-link">Book Ticket</a></li>
+                <li class="nav-item"><a href="pnr-status.html" class="nav-link active">PNR Status</a></li>
+                <li class="nav-item"><a href="booking-history.html" class="nav-link">My Bookings</a></li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </li>
+                <li class="nav-item" id="auth-nav-item"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="page-header" style="padding: 1rem 5%;">
+            <h2><i class="fa-solid fa-ticket-simple"></i> Check PNR Status</h2>
+        </div>
+
+        <div class="pnr-container">
+            <div class="pnr-search-box">
+                <h2>Enter 10-Digit PNR Number</h2>
+                <form id="pnr-form" class="search-row">
+                    <input type="text" id="pnr-input" maxlength="10" placeholder="e.g. RN12345678" required
+                        autocomplete="off">
+                    <button type="submit" class="btn btn-primary animate-glow">
+                        Get Status
+                    </button>
+                </form>
+                <div id="pnr-error" class="error-message" style="margin-top: 1rem; font-size: 1rem;"></div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="pnr-result-section">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/pnrStatus.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment - RailNova</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <style>
+        .payment-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .payment-card {
+            background: var(--surface-color);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--glass-shadow);
+            overflow: hidden;
+            animation: fade-in-up 0.5s ease-out forwards;
+        }
+
+        .payment-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .payment-methods {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .method-tab {
+            flex: 1;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .method-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        .method-content {
+            display: none;
+            padding: 2rem;
+        }
+
+        .method-content.active {
+            display: block;
+        }
+
+        /* Card Form */
+        .card-preview {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 2rem;
+            position: relative;
+            color: white;
+            padding: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            font-family: monospace;
+        }
+
+        .card-chip {
+            width: 40px;
+            height: 30px;
+            background: gold;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .card-number-display {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: var(--surface-color);
+            border-radius: var(--border-radius-md);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--glass-shadow);
+            height: fit-content;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+        }
+
+        /* Processing Overlay */
+        .processing-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(var(--bg-color), 0.95);
+            z-index: 9999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .processing-overlay.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid var(--border-color);
+            border-top-color: var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        .processing-text {
+            font-size: 1.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .payment-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+    <nav class="navbar glass-effect scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-train-subway"></i> RailNova
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item" id="auth-nav-item"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="payment-container">
+            <!-- Payment Methods -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <h2><i class="fa-solid fa-lock" style="color: var(--success);"></i> Secure Checkout</h2>
+                    <p style="color: var(--text-muted); font-size: 0.875rem;">All transactions are encrypted.</p>
+                </div>
+
+                <div class="payment-methods">
+                    <div class="method-tab active" data-target="card-method">
+                        <i class="fa-regular fa-credit-card"></i> Card
+                    </div>
+                    <div class="method-tab" data-target="upi-method">
+                        <i class="fa-solid fa-mobile-screen"></i> UPI
+                    </div>
+                    <div class="method-tab" data-target="netbanking-method">
+                        <i class="fa-solid fa-building-columns"></i> Net Banking
+                    </div>
+                </div>
+
+                <!-- Card Method -->
+                <div class="method-content active" id="card-method">
+                    <div class="card-preview">
+                        <div class="card-chip"></div>
+                        <div class="card-number-display" id="display-num">•••• •••• •••• ••••</div>
+                        <div class="card-footer">
+                            <span id="display-name">CARDHOLDER NAME</span>
+                            <span id="display-exp">MM/YY</span>
+                        </div>
+                    </div>
+
+                    <form id="payment-form">
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label>Card Number</label>
+                            <input type="text" id="cc-num" maxlength="19" placeholder="0000 0000 0000 0000" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <label>Cardholder Name</label>
+                            <input type="text" id="cc-name" placeholder="Name on card" required>
+                        </div>
+                        <div class="form-row flex-row" style="margin-bottom: 1.5rem;">
+                            <div class="form-group flex-1">
+                                <label>Expiry Date</label>
+                                <input type="text" id="cc-exp" maxlength="5" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label>CVV</label>
+                                <input type="password" id="cc-cvv" maxlength="3" placeholder="***" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-lg animate-glow pay-now-btn">
+                            Pay <span class="final-amt">₹0</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- UPI Method -->
+                <div class="method-content" id="upi-method">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <i class="fa-brands fa-google-pay"
+                            style="font-size: 3rem; color: var(--text-color); margin-right: 1rem;"></i>
+                        <i class="fa-brands fa-amazon-pay" style="font-size: 3rem; color: var(--text-color);"></i>
+                    </div>
+                    <form class="upi-form">
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label>Enter UPI ID</label>
+                            <input type="text" placeholder="username@upi" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-lg animate-glow pay-now-btn">
+                            Verify & Pay <span class="final-amt">₹0</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- NetBanking Method -->
+                <div class="method-content" id="netbanking-method">
+                    <form class="nb-form">
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label>Select Your Bank</label>
+                            <select required>
+                                <option value="" disabled selected>Select Bank</option>
+                                <option>State Bank of India</option>
+                                <option>HDFC Bank</option>
+                                <option>ICICI Bank</option>
+                                <option>Axis Bank</option>
+                                <option>Punjab National Bank</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block btn-lg animate-glow pay-now-btn">
+                            Proceed to Bank <span class="final-amt">₹0</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <aside class="order-summary">
+                <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+                <div class="summary-item">
+                    <span>Train Number:</span>
+                    <strong id="sum-train">--</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Journey:</span>
+                    <strong id="sum-journey">--</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Date:</span>
+                    <strong id="sum-date">--</strong>
+                </div>
+                <div class="summary-item">
+                    <span>Passengers:</span>
+                    <strong id="sum-pax">0</strong>
+                </div>
+                <br>
+                <div class="summary-item">
+                    <span>Ticket Fare:</span>
+                    <strong id="sum-fare">₹0</strong>
+                </div>
+                <div class="summary-item">
+                    <span>IRCTC Convenience Fee:</span>
+                    <strong>₹35.40</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total Payable:</span>
+                    <span id="sum-total">₹0</span>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processing-overlay">
+        <div class="loader"></div>
+        <div class="processing-text" id="processing-text">Initiating Secure Connection...</div>
+        <p style="color: var(--text-muted); margin-top: 1rem;">Please do not refresh or close this page.</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/payment.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Train Results - RailNova</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/train-list.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-train-subway"></i> RailNova
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="search-train.html" class="nav-link active">Book Ticket</a></li>
+                <li class="nav-item"><a href="pnr-status.html" class="nav-link">PNR Status</a></li>
+                <li class="nav-item"><a href="booking-history.html" class="nav-link">My Bookings</a></li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </li>
+                <li class="nav-item" id="auth-nav-item">
+                    <!-- Auth injected here -->
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="page-header" style="padding: 1rem 5%;">
+            <div id="search-summary" class="glass-effect"
+                style="padding: 1rem 2rem; border-radius: var(--border-radius-md); display: inline-block;">
+                <!-- Summary Injected Here -->
+            </div>
+        </div>
+
+        <div class="train-listing-container">
+            <!-- Sidebar Filters -->
+            <aside class="filters-sidebar">
+                <div class="filter-group">
+                    <h4>Filter By Class</h4>
+                    <div class="filter-options" id="class-filters">
+                        <label><input type="checkbox" value="ALL" checked> All Classes</label>
+                        <label><input type="checkbox" value="1A"> First AC (1A)</label>
+                        <label><input type="checkbox" value="2A"> Second AC (2A)</label>
+                        <label><input type="checkbox" value="3A"> Third AC (3A)</label>
+                        <label><input type="checkbox" value="SL"> Sleeper (SL)</label>
+                        <label><input type="checkbox" value="CC"> AC Chair Car (CC)</label>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Departure Time</h4>
+                    <div class="filter-options" id="time-filters">
+                        <label><input type="checkbox" value="morning"> Morning (06:00 - 12:00)</label>
+                        <label><input type="checkbox" value="afternoon"> Afternoon (12:00 - 18:00)</label>
+                        <label><input type="checkbox" value="evening"> Evening (18:00 - 00:00)</label>
+                        <label><input type="checkbox" value="night"> Night (00:00 - 06:00)</label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Results -->
+            <section class="results-section">
+                <div class="results-header">
+                    <div id="results-count">Found 0 trains</div>
+                    <div class="sort-group">
+                        <label for="sort-trains">Sort By:</label>
+                        <select id="sort-trains">
+                            <option value="time-asc">Departure (Earliest First)</option>
+                            <option value="time-desc">Departure (Latest First)</option>
+                            <option value="price-asc">Price (Low to High)</option>
+                            <option value="duration">Fastest Route</option>
+                            <option value="eco">Most Eco-Friendly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="train-list" id="train-list-container">
+                    <!-- Train Cards Injected Here via JS -->
+                </div>
+
+                <!-- Infinite Scroll Loading Indicator -->
+                <div class="loading-indicator" id="loading-spinner">
+                    <i class="fa-solid fa-train-subway fa-bounce"></i> Loading more trains...
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/trainList.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,279 @@
+/* ----------- Seat Layout Global ----------- */
+.seat-selection-container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+    padding: 2rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.coach-container {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-shadow);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.coach-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.coach-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-color);
+}
+
+/* ----------- Legend ----------- */
+.seat-legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-color);
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.legend-color.available {
+    background-color: var(--success);
+}
+
+.legend-color.booked {
+    background-color: var(--danger);
+}
+
+.legend-color.selected {
+    background-color: var(--info);
+}
+
+/* ----------- Seat Grid ----------- */
+.coach-layout {
+    width: 100%;
+    max-width: 600px;
+    background: var(--surface-solid);
+    border-radius: var(--border-radius-md);
+    padding: 2rem;
+    border: 2px solid var(--border-color);
+    position: relative;
+}
+
+/* Train Shape Simulation */
+.coach-layout::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 10%;
+    right: 10%;
+    height: 15px;
+    background: var(--surface-solid);
+    border: 2px solid var(--border-color);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+}
+
+.coach-layout::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 10%;
+    right: 10%;
+    height: 15px;
+    background: var(--surface-solid);
+    border: 2px solid var(--border-color);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+}
+
+.seat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    align-items: center;
+}
+
+.seat-group {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.aisle {
+    width: 40px;
+    /* Space between seats */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* ----------- Individual Seat ----------- */
+.seat {
+    width: 45px;
+    height: 45px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border: 2px solid transparent;
+}
+
+/* Visual Couch Shape */
+.seat::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 0 0 4px 4px;
+}
+
+.seat.available {
+    background-color: rgba(46, 125, 50, 0.15);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.seat.available:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+}
+
+.seat.booked {
+    background-color: rgba(211, 47, 47, 0.15);
+    border-color: var(--danger);
+    color: var(--danger);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.seat.selected {
+    background-color: var(--info);
+    border-color: #01579b;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(2, 136, 209, 0.5);
+    z-index: 2;
+}
+
+.seat.selected::after {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ----------- Summary Sidebar ----------- */
+.booking-summary-sidebar {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-shadow);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.sidebar-header {
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.summary-details .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.summary-row.total {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.selected-seats-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.selected-seat-badge {
+    background: var(--info);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    animation: fade-in-up 0.3s ease-out forwards;
+}
+
+/* ----------- Responsive ----------- */
+@media (max-width: 992px) {
+    .seat-selection-container {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-summary-sidebar {
+        position: static;
+        order: -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .seat {
+        width: 35px;
+        height: 35px;
+        font-size: 0.75rem;
+        border-radius: 4px;
+    }
+
+    .coach-layout {
+        padding: 1rem;
+    }
+
+    .seat-group {
+        gap: 0.4rem;
+    }
+
+    .aisle {
+        width: 20px;
+    }
+}

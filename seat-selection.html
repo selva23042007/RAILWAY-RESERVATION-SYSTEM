@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - RailNova</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/seat-layout.css">
+</head>
+
+<body>
+    <!-- Animated Background -->
+    
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-train-subway"></i> RailNova
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </li>
+                <li class="nav-item" id="auth-nav-item"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="page-header" style="padding: 1rem 5%;">
+            <div id="booking-header-info" class="glass-effect"
+                style="padding: 1rem 2rem; border-radius: var(--border-radius-md); display: inline-block; text-align: left;">
+                <!-- Header Info Injected via JS -->
+            </div>
+        </div>
+
+        <div class="seat-selection-container">
+            <!-- Sidebar: Booking Summary -->
+            <aside class="booking-summary-sidebar">
+                <div class="sidebar-header">
+                    <h4>Booking Summary</h4>
+                </div>
+
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>Class:</span>
+                        <strong id="summary-class">--</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Passengers:</span>
+                        <strong id="summary-passengers">0</strong>
+                    </div>
+                    <div class="summary-row" style="flex-direction: column;">
+                        <span style="margin-bottom: 0.5rem;">Selected Seats:</span>
+                        <div class="selected-seats-container" id="selected-seats-list">
+                            <span style="color: var(--text-muted); font-size: 0.875rem;">None selected</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-row" style="margin-top: 1.5rem;">
+                        <span>Base Fare per ticket:</span>
+                        <span id="summary-base-fare">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes & Fees:</span>
+                        <span id="summary-taxes">₹0</span>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total Amount:</span>
+                        <span id="summary-total">₹0</span>
+                    </div>
+                </div>
+
+                <button id="proceed-btn" class="btn btn-primary btn-block animate-glow" style="margin-top: 2rem;"
+                    disabled>
+                    Proceed to Passenger Details <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </aside>
+
+            <!-- Main Layout Layout -->
+            <section class="coach-container">
+                <div class="coach-header">
+                    <h3><i class="fa-solid fa-couch"></i> Select Your Seats</h3>
+                    <div class="seat-legend">
+                        <div class="legend-item">
+                            <div class="legend-color available"></div> Available
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color booked"></div> Booked
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color selected"></div> Selected
+                        </div>
+                    </div>
+                </div>
+
+                <div class="coach-layout" id="coach-layout-grid">
+                    <!-- Seats Injected via JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/seatSelection.js"></script>
+</body>
+
+</html>

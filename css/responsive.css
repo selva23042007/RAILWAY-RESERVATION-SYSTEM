@@ -1,0 +1,98 @@
+/* ----------- Responsive Styles ----------- */
+
+/* Large screens styling */
+@media (max-width: 1200px) {
+    .hero-title {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+    }
+}
+
+/* Tablets and below */
+@media (max-width: 992px) {
+    .nav-menu {
+        display: none;
+        /* Handled by JS + navbar.css for mobile menu */
+    }
+
+    .hero-section {
+        padding: 6rem 5% 3rem;
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center;
+        display: flex;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+    .flex-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .flex-1 {
+        width: 100%;
+    }
+
+    .switch-stations-btn {
+        align-self: flex-end;
+        margin: -1rem 1rem -1rem 0;
+        transform: rotate(90deg);
+        z-index: 2;
+    }
+
+    .switch-stations-btn:hover {
+        transform: rotate(270deg);
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+        font-size: clamp(1.8rem, 8vw, 2.5rem);
+    }
+
+    .auth-card {
+        padding: 2rem;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+    }
+
+    .digital-clock {
+        font-size: 1.5rem;
+        padding: 0.5rem 1.5rem;
+    }
+}
+
+/* Small UI Adjustments for very thin phones */
+@media (max-width: 480px) {
+    .page-header {
+        padding: 2rem 5%;
+    }
+
+    .features-banner {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .navbar .logo {
+        font-size: 1.5rem;
+    }
+}

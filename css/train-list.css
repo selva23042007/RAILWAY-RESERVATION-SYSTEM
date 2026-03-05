@@ -1,0 +1,310 @@
+/* ----------- Train List Layout ----------- */
+.train-listing-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    padding: 2rem 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ----------- Filters Sidebar ----------- */
+.filters-sidebar {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-shadow);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.filter-group {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+.filter-group:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.filter-group h4 {
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filter-options label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.filter-options input[type="checkbox"],
+.filter-options input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+}
+
+/* ----------- sorting & Results header ----------- */
+.results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    background: var(--surface-color);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.sort-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.sort-group select {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    background: var(--surface-solid);
+    color: var(--text-color);
+}
+
+/* ----------- Train Cards (Infinite Scroll) ----------- */
+.train-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.train-card {
+    background: var(--surface-color);
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fade-in-up 0.5s ease-out forwards;
+}
+
+.train-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+    border-color: var(--primary-light);
+}
+
+.train-header {
+    background: linear-gradient(135deg, var(--surface-solid) 0%, var(--primary-light) 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.train-name {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.eco-badge {
+    background: rgba(46, 125, 50, 0.1);
+    color: var(--success);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.train-body {
+    padding: 1.5rem;
+}
+
+.journey-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.station-time {
+    text-align: center;
+}
+
+.station-time h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.station-time p {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.journey-duration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    margin: 0 2rem;
+    position: relative;
+}
+
+.journey-duration::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--border-color);
+    z-index: 1;
+}
+
+.journey-duration i {
+    color: var(--primary-color);
+    background: var(--surface-color);
+    padding: 0 10px;
+    position: relative;
+    z-index: 2;
+    transform: translateY(2px);
+}
+
+.class-availabilities {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.class-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    padding: 1rem;
+    min-width: 140px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--surface-solid);
+}
+
+.class-card.available {
+    border-top: 3px solid var(--success);
+}
+
+.class-card.waiting {
+    border-top: 3px solid #ffcc00;
+    /* Yellow */
+}
+
+.class-card.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+    transform: scale(1.05);
+}
+
+.class-card h4 {
+    font-size: 1.125rem;
+    margin-bottom: 0.5rem;
+}
+
+.class-card .price {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.class-card .status {
+    font-size: 0.875rem;
+    color: var(--success);
+    font-weight: 600;
+}
+
+.train-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: flex-end;
+    background: var(--surface-solid);
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.book-btn-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Loading Spinner for Infinite Scroll */
+.loading-indicator {
+    text-align: center;
+    padding: 2rem;
+    color: var(--primary-color);
+    font-size: 2rem;
+    display: none;
+}
+
+.loading-indicator.visible {
+    display: block;
+}
+
+/* ----------- Responsive Train List ----------- */
+@media (max-width: 992px) {
+    .train-listing-container {
+        grid-template-columns: 1fr;
+    }
+
+    .filters-sidebar {
+        position: static;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .journey-details {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .journey-duration {
+        width: 100%;
+        margin: 1rem 0;
+    }
+
+    .journey-duration::before {
+        transform: rotate(90deg);
+        width: 100px;
+        left: 50%;
+        margin-left: -50px;
+    }
+
+    .train-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .results-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}

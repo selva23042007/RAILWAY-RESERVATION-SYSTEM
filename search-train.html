@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Trains - RailNova</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .search-page-container {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 5%;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    
+
+    <!-- Navigation -->
+    <nav class="navbar glass-effect scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-train-subway"></i> RailNova
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="search-train.html" class="nav-link active">Book Ticket</a></li>
+                <li class="nav-item"><a href="pnr-status.html" class="nav-link">PNR Status</a></li>
+                <li class="nav-item"><a href="booking-history.html" class="nav-link">My Bookings</a></li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </li>
+                <li class="nav-item" id="auth-nav-item"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content search-page-container">
+        <!-- Booking Widget -->
+        <div class="booking-widget glass-effect"
+            style="width: 100%; max-width: 1000px; position: relative; bottom: auto; transform: none; margin: 0 auto; padding: 3rem; animation: fade-in-up 0.5s ease-out forwards;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--text-color);"><i
+                    class="fa-solid fa-train"></i> Find Your Train</h2>
+            <form id="hero-search-form" class="search-form">
+                <div class="form-row flex-row">
+                    <div class="form-group flex-1">
+                        <label for="from-station"><i class="fa-solid fa-location-dot"></i> From</label>
+                        <input type="text" id="from-station" placeholder="City or Station" required autocomplete="off">
+                        <ul class="autocomplete-list" id="from-autocomplete"></ul>
+                    </div>
+                    <div class="switch-stations-btn" id="swap-stations">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </div>
+                    <div class="form-group flex-1">
+                        <label for="to-station"><i class="fa-solid fa-location-crosshairs"></i> To</label>
+                        <input type="text" id="to-station" placeholder="City or Station" required autocomplete="off">
+                        <ul class="autocomplete-list" id="to-autocomplete"></ul>
+                    </div>
+                </div>
+
+                <div class="form-row grid-3">
+                    <div class="form-group">
+                        <label for="travel-date"><i class="fa-solid fa-calendar-days"></i> Travel Date</label>
+                        <input type="date" id="travel-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="travel-class"><i class="fa-solid fa-couch"></i> Class</label>
+                        <select id="travel-class">
+                            <option value="ALL">All Classes</option>
+                            <option value="1A">First AC (1A)</option>
+                            <option value="2A">Second AC (2A)</option>
+                            <option value="3A">Third AC (3A)</option>
+                            <option value="SL">Sleeper (SL)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="passenger-count"><i class="fa-solid fa-users"></i> Passengers</label>
+                        <input type="number" id="passenger-count" min="1" max="6" value="1" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg animate-glow">
+                    <i class="fa-solid fa-magnifying-glass"></i> Check Availability
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/trainSearch.js"></script>
+</body>
+
+</html>

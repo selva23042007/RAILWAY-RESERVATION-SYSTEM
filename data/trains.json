@@ -1,0 +1,97 @@
+[
+    {
+        "id": "T1001",
+        "trainNumber": "12951",
+        "trainName": "Rajdhani Express",
+        "from": "Mumbai Central (MMCT)",
+        "to": "New Delhi (NDLS)",
+        "departureTime": "17:00",
+        "arrivalTime": "08:32",
+        "duration": "15h 32m",
+        "classes": ["1A", "2A", "3A"],
+        "priceBase": 2500,
+        "ecoScore": 85,
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "availableSeats": {
+            "1A": 12,
+            "2A": 45,
+            "3A": 120
+        }
+    },
+    {
+        "id": "T1002",
+        "trainNumber": "12009",
+        "trainName": "Shatabdi Express",
+        "from": "Mumbai Central (MMCT)",
+        "to": "Ahmedabad (ADI)",
+        "departureTime": "06:20",
+        "arrivalTime": "12:40",
+        "duration": "06h 20m",
+        "classes": ["CC", "EC"],
+        "priceBase": 1200,
+        "ecoScore": 90,
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+        "availableSeats": {
+            "CC": 250,
+            "EC": 50
+        }
+    },
+    {
+        "id": "T1003",
+        "trainNumber": "22691",
+        "trainName": "Vande Bharat Express",
+        "from": "New Delhi (NDLS)",
+        "to": "Varanasi (BSB)",
+        "departureTime": "06:00",
+        "arrivalTime": "14:00",
+        "duration": "08h 00m",
+        "classes": ["CC", "EC"],
+        "priceBase": 1800,
+        "ecoScore": 95,
+        "days": ["Mon", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "availableSeats": {
+            "CC": 150,
+            "EC": 30
+        }
+    },
+    {
+        "id": "T1004",
+        "trainNumber": "12628",
+        "trainName": "Karnataka Express",
+        "from": "New Delhi (NDLS)",
+        "to": "KSR Bengaluru (SBC)",
+        "departureTime": "20:15",
+        "arrivalTime": "12:00",
+        "duration": "39h 45m",
+        "classes": ["1A", "2A", "3A", "SL"],
+        "priceBase": 1500,
+        "ecoScore": 75,
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "availableSeats": {
+            "1A": 4,
+            "2A": 15,
+            "3A": 40,
+            "SL": 120
+        }
+    },
+    {
+        "id": "T1005",
+        "trainNumber": "12810",
+        "trainName": "Howrah Mail",
+        "from": "Mumbai CSMT",
+        "to": "Howrah (HWH)",
+        "departureTime": "21:10",
+        "arrivalTime": "06:15",
+        "duration": "33h 05m",
+        "classes": ["1A", "2A", "3A", "SL"],
+        "priceBase": 1400,
+        "ecoScore": 80,
+        "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        "availableSeats": {
+            "1A": 6,
+            "2A": 22,
+            "3A": 68,
+            "SL": 200
+        }
+    }
+]

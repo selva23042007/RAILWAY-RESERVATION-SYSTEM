@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - RailNova</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <style>
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        .booking-card {
+            background: var(--surface-color);
+            border-radius: var(--border-radius-md);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease;
+            animation: fade-in-up 0.4s ease-out forwards;
+        }
+
+        .booking-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .pnr-number {
+            font-family: monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .booking-date {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .booking-body {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .journey-line {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--border-radius-pill);
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-badge.cnf {
+            background: rgba(46, 125, 50, 0.1);
+            color: var(--success);
+        }
+
+        .status-badge.can {
+            background: rgba(211, 47, 47, 0.1);
+            color: var(--danger);
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem;
+            background: var(--surface-color);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        @media (max-width: 768px) {
+            .booking-body {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    
+
+    <nav class="navbar glass-effect scrolled">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-train-subway"></i> RailNova
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="search-train.html" class="nav-link">Book Ticket</a></li>
+                <li class="nav-item"><a href="pnr-status.html" class="nav-link">PNR Status</a></li>
+                <li class="nav-item"><a href="booking-history.html" class="nav-link active">My Bookings</a></li>
+                <li class="nav-item">
+                    <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </li>
+                <li class="nav-item" id="auth-nav-item"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content" style="padding-top: 100px;">
+        <div class="page-header" style="padding: 1rem 5%;">
+            <h2><i class="fa-solid fa-list-check"></i> My Bookings Dashboard</h2>
+        </div>
+
+        <div class="dashboard-container" id="bookings-container">
+            <!-- Bookings injected here -->
+        </div>
+    </main>
+
+    <!-- Cancellation Modal (Simulation) -->
+    <div id="cancel-modal"
+        style="display:none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="glass-effect"
+            style="background: var(--surface-color); padding: 2.5rem; border-radius: var(--border-radius-md); max-width: 400px; text-align: center;">
+            <i class="fa-solid fa-circle-exclamation"
+                style="font-size: 3rem; color: var(--danger); margin-bottom: 1rem;"></i>
+            <h3>Cancel Ticket?</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Are you sure you want to cancel PNR <strong
+                    id="cancel-pnr-display"></strong>? A cancellation fee will apply.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-outline" id="abort-cancel-btn">No, Keep It</button>
+                <button class="btn btn-primary" style="background: var(--danger); border: none;"
+                    id="confirm-cancel-btn">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/bookingHistory.js"></script>
+</body>
+
+</html>
